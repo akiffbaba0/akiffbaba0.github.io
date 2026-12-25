@@ -37,10 +37,22 @@ h2{font-size:1.5rem;line-height:1.25;font-weight:500}
 .years span{position:absolute;right:calc(100% - var(--x) + .9rem);bottom:calc(var(--m)*var(--u));font-size:.9375rem;line-height:1;transform:translateY(50%)}
 .grove{display:none}
 .after{text-align:center;padding:6rem 1.25rem 20vh}
+.live .after{position:relative;height:3rem;margin-top:-3rem;padding:0}
+.live .after .words{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.live .after .links{margin:0 auto;justify-content:center}
 .after p{max-width:36rem;margin:.75rem auto 0}
+html{overflow-anchor:none}
+li a{text-decoration-line:none}
+.grown header,.grown ol{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.live.grown .grove{height:var(--rest)}
+.hits{display:none;position:fixed;inset:0 0 auto}.grown .hits{display:block}
+.hits a{position:absolute;translate:-50% -50%}
+.toast{position:fixed;z-index:2;top:1.5rem;left:50%;translate:-50% 0;padding:.7rem 1.2rem;background:#000;color:#fff;border:0;font:inherit;white-space:nowrap;cursor:pointer;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.toast.on{visibility:visible;opacity:1}
+.toast:focus-visible{outline-offset:3px}
 canvas{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
 .live canvas,.live .grove{display:block}
-.live .grove{height:200vh}
+.live .grove{height:160vh}
 .live li{color:transparent}.live li ::selection{color:#fff;background:#000}
 .live ol::before{display:none}
 @media(max-width:760px){
@@ -54,6 +66,8 @@ ol{--u:50px;--x:3.25rem;--text:62px}
 </head>
 <body>
 <canvas aria-hidden="true"></canvas>
+<div class="hits"></div>
+<div role="status"><button class="toast" type="button">Refresh if you wanna start over</button></div>
 <header>
   <h1>Mehmet Akif Baba</h1>
   <p>Free Agent: Building apps and AI native growth infra</p>
@@ -61,24 +75,26 @@ ol{--u:50px;--x:3.25rem;--text:62px}
 </header>
 <main>
   <ol reversed>
-    <li data-from="71" data-lane="0" style="--to:76"><time>2026 to now</time><h2>Feedback4E</h2><p>Design and deploy AI solutions for sales and marketing, working directly with the CEO's office.</p><p class="note">Still looking for bottlenecks, now in sales and marketing.</p></li>
-    <li data-from="64" data-lane="1" style="--to:68"><time>2026</time><h2>xAI</h2><p>Evaluated AI model outputs, including software engineering solutions and code quality.</p></li>
+    <li data-from="71" data-lane="0" style="--to:76"><time>2026 to now</time><h2><a href="https://www.linkedin.com/company/f4e">Feedback4E</a></h2><p>Design and deploy AI solutions for sales and marketing, working directly with the CEO's office.</p><p class="note">Still looking for bottlenecks, now in sales and marketing.</p></li>
+    <li data-from="64" data-lane="1" style="--to:68"><time>2026</time><h2><a href="https://x.ai">xAI</a></h2><p>Evaluated AI model outputs, including software engineering solutions and code quality.</p></li>
     <li data-from="59" data-lane="1" style="--to:61"><time>2025</time><h2>Yeni-Koza</h2><p>Segmented customers from the database to inform product and UX decisions.</p></li>
     <li data-from="54" data-lane="1" style="--to:58"><time>2025</time><h2>Prodify App Studio</h2><p>Product management. User research, competitor analysis and A/B tests on onboarding.</p></li>
-    <li data-from="47" data-lane="1" style="--to:54"><time>2024 to 2025</time><h2>Pfizer</h2><p>Market access and pricing. Contributed to an automated submission workflow for regulatory filings.</p><p class="note">Automation came before AI for me: rules first, models later.</p></li>
-    <li data-from="36" data-lane="1" style="--to:45"><time>2023 to 2024</time><h2>Istanbul Gold Refinery</h2><p>Ran time studies on the production line and proposed changes projected to raise throughput by about 12%.</p><p class="note">The question has stayed the same since: where does the work wait?</p></li>
+    <li data-from="47" data-lane="1" style="--to:54"><time>2024 to 2025</time><h2><a href="https://www.pfizer.com.tr">Pfizer</a></h2><p>Market access and pricing. Contributed to an automated submission workflow for regulatory filings.</p><p class="note">Automation came before AI for me: rules first, models later.</p></li>
+    <li data-from="36" data-lane="1" style="--to:45"><time>2023 to 2024</time><h2><a href="https://www.iar.com.tr">Istanbul Gold Refinery</a></h2><p>Ran time studies on the production line and proposed changes projected to raise throughput by about 12%.</p><p class="note">The question has stayed the same since: where does the work wait?</p></li>
     <li data-from="13" data-lane="1" style="--to:34"><time>2021 to 2023</time><h2>Private tutoring</h2><p>Taught private lessons alongside the bar and the degree.</p></li>
     <li data-from="15" data-lane="2" style="--to:30"><time>2021 to 2023</time><h2>Kharon Café &amp; Bar</h2><p>Tended bar and coordinated the team during peak hours.</p><p class="note">Peak hour is a scheduling problem too.</p></li>
-    <li data-from="23" data-lane="3" style="--to:25"><time>2022</time><h2>Awqaf SA, Cape Town</h2><p>Volunteered in community outreach and administration.</p></li>
+    <li data-from="23" data-lane="3" style="--to:25"><time>2022</time><h2><a href="https://awqafsa.org.za">Awqaf SA, Cape Town</a></h2><p>Volunteered in community outreach and administration.</p></li>
     <li class="years" role="presentation" aria-hidden="true"><span style="--m:0">2020</span><span style="--m:4">2021</span><span style="--m:16">2022</span><span style="--m:28">2023</span><span style="--m:40">2024</span><span style="--m:52">2025</span><span style="--m:64">2026</span></li>
-    <li class="degree" style="--to:68"><div><time>2020 to 2026</time><h2>Istanbul Technical University</h2><p>BSc in Industrial Engineering.</p><p>Focus: optimisation, scheduling, forecasting and process analysis.</p></div></li>
+    <li class="degree" style="--to:68"><div><time>2020 to 2026</time><h2><a href="https://www.itu.edu.tr/en">Istanbul Technical University</a></h2><p>BSc in Industrial Engineering.</p><p>Focus: optimisation, scheduling, forecasting and process analysis.</p></div></li>
   </ol>
   <div class="grove"></div>
   <section class="after">
+    <div class="words">
     <h2>What I work with</h2>
     <p class="skills">Python, SQL, n8n, prompt engineering, model evaluation, machine learning, data visualisation, user research, A/B testing, roadmap planning, time studies.</p>
     <p>Turkish and English.</p>
-    <p><a href="https://www.linkedin.com/in/mehmet-akif-baba-b90047225/">Write to me on LinkedIn</a></p>
+    </div>
+    <p class="links"><a href="https://www.linkedin.com/in/mehmet-akif-baba-b90047225/">LinkedIn</a><a href="https://github.com/akiffbaba0">GitHub</a></p>
   </section>
 </main>
 <script>
@@ -92,28 +108,31 @@ ol{--u:50px;--x:3.25rem;--text:62px}
   const wide = [[1,.46,.26,.02],[-1,.52,.40,.06],[1,.57,.62,.13],[-1,.62,.74,.23],[1,.67,.84,.29],[-1,.74,.93,.42],[1,.78,.92,.46],[-1,.88,.86,.64],[1,.90,.80,.64]];
   const slim = wide.map(([s, d, x, y]) => [s, d, Math.max(x, .42), y]);
   const clamp = v => Math.min(1, Math.max(0, v)), smooth = v => v * v * (3 - 2 * v), mix = (a, b, t) => a + (b - a) * t;
-  let W, H, dpr, entries, leaves, trunkX, textX, olBottom, degree, S0, span, E, raf = 0;
+  let W, H, dpr, entries, leaves, trunkX, textX, olBottom, degree, S0, span, raf = 0, grown = false, Y0 = 0;
+  const hits = document.querySelector('.hits'), toast = document.querySelector('.toast');
+  history.scrollRestoration = 'manual';          // a refresh always starts from the seed
 
   function letters(el) {                       // position of every letter as laid out by the browser
     const cs = getComputedStyle(el), size = parseFloat(cs.fontSize), out = [], range = document.createRange();
     const font = `${cs.fontStyle} ${cs.fontWeight} ${size}px ${FAM}`; ctx.font = font;
     const m = ctx.measureText('x'), up = m.fontBoundingBoxAscent / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
-    const node = el.firstChild, text = node.data;
+    const link = el.querySelector('a'), node = (link || el).firstChild, text = node.data;
     for (let i = 0; i < text.length; i++) {
       range.setStart(node, i); range.setEnd(node, i + 1); const r = range.getBoundingClientRect();
-      out.push({ ch: text[i], font, size, x: r.left + r.width / 2, y: r.top + scrollY + r.height * up });
+      out.push({ ch: text[i], font, size, x: r.left + r.width / 2, y: r.top + scrollY + r.height * up, w: link ? r.width : 0 });
     }
     return out;
   }
   function build() {
+    const back = grown ? scrollY : null; if (grown) { root.classList.remove('grown'); grown = false; Y0 = 0; }
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const vh = innerHeight, small = W <= 760, box = ol.getBoundingClientRect();
     olBottom = box.bottom + scrollY; 
     const css = getComputedStyle(items[0]), unit = box.height / 76, lane = small ? 13 : 46;
     textX = items[0].getBoundingClientRect().left; trunkX = textX - parseFloat(css.getPropertyValue('--text'));
-    S0 = olBottom - vh * .82; span = vh * 1.35; E = after.getBoundingClientRect().top + scrollY - vh;
-    const cx = W / 2, half = Math.min(W / 2 - 14, vh * .8), top = vh * (small ? .16 : .05), tall = vh * (small ? .62 : .80), ground = top + tall;
+    S0 = olBottom - vh * .82; span = vh * 1.35;
+    const cx = W / 2, half = Math.min(W / 2 - 14, vh * .8), top = vh * (small ? .16 : .05), tall = vh * (small ? .62 : .77), ground = top + tall;
     const big = small ? 11 : Math.min(19, vh * .021), body = small ? 7.5 : Math.min(12.5, vh * .0138), gap = small ? 20 : 46;
     const order = [7, 5, 3, 1, 0, 2, 4, 6, 8];   // left to right inside the trunk
     entries = items.map((li, i) => {
@@ -171,7 +190,9 @@ ol{--u:50px;--x:3.25rem;--text:62px}
       return e;
     });
     grow(small, body, cx, top);
-    root.classList.add('ready'); draw();
+    root.classList.add('ready');
+    if (back !== null) { settle(); scrollTo(0, back); }
+    draw();
   }
   function grow(small, body, cx, top) {                 // skills become leaves around the tips
     let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -187,12 +208,32 @@ ol{--u:50px;--x:3.25rem;--text:62px}
       boxes.push(b); leaves.push({ word, s, x, y, at: .74 + rnd() * .2 }); n++;
     }
   }
+  // Once the tree is whole it stays: the timeline folds away and the tree becomes the top of the page.
+  function settle() {
+    const y = scrollY; Y0 = S0 + span; grown = true;
+    root.style.setProperty('--rest', innerHeight + 'px'); root.classList.add('grown');
+    ol.querySelectorAll('a').forEach(a => a.tabIndex = -1); document.querySelectorAll('header a').forEach(a => a.tabIndex = -1);
+    scrollTo(0, Math.max(0, y - Y0)); place();
+  }
+  function place() {                              // real links over the names drawn on the branches
+    hits.replaceChildren(...entries.flatMap(e => {
+      const g = e.g.filter(q => q.w); if (!g.length) return [];
+      const a = items[e.i].querySelector('a').cloneNode(true), p = g[0], z = g.at(-1), size = p.size * p.k;
+      a.tabIndex = 0; a.ariaLabel = a.textContent; a.textContent = '';
+      const t = Math.atan2(z.ty - p.ty, z.tx - p.tx);
+      a.style.cssText = `left:${(p.tx + z.tx) / 2 + Math.sin(t) * size * .3}px;top:${(p.ty + z.ty) / 2 - Math.cos(t) * size * .3}px;width:${Math.hypot(z.tx - p.tx, z.ty - p.ty) + size}px;height:${Math.max(24, size * 1.4)}px;rotate:${t}rad`;
+      return a;
+    }));
+  }
+  let hide;
+  function nudge() { toast.classList.add('on'); clearTimeout(hide); hide = setTimeout(() => toast.classList.remove('on'), 3500); }
   function draw() {
     raf = 0;
-    const y = scrollY, vh = innerHeight, held = Math.min(y, Math.max(S0, 0)), lift = Math.max(0, y - E);
+    if (!grown && scrollY >= S0 + span) settle();
+    const y = Math.max(0, scrollY) + Y0, vh = innerHeight, held = Math.min(y, Math.max(S0, 0));
     let M = clamp((y - S0) / span); if (still) M = M > .4 ? 1 : 0;
+    after.style.opacity = clamp((M - .85) / .15);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    if (lift > H) return;
     ctx.fillStyle = ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.lineJoin = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const foot = olBottom - held;
     years.style.opacity = 1 - clamp(M * 5);
@@ -210,29 +251,36 @@ ol{--u:50px;--x:3.25rem;--text:62px}
         else if (k <= 40) ay = mix(foot, e.start - held, k / 40);
         else if (k <= 131) { ax = e.path[k - 41][0]; ay = e.path[k - 41][1] - held; }
         else { const s = e.reach * curl * (k - 131) / 30; ax = s > 0 ? textX + s : e.path[90][0]; ay = sy - bend * s * s; }
-        const X = mix(ax, p[0], m), Y = mix(ay, p[1], m) - lift; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+        const X = mix(ax, p[0], m), Y = mix(ay, p[1], m); k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
       });
       ctx.lineWidth = e.i === N ? 3 : 1; ctx.stroke();
       for (const q of e.g) {
-        if (q.ch === ' ') continue;
-        const s = Math.max(0, q.x - textX), X = mix(q.x, q.tx, m), Y = mix(q.y - held + (e.i === N ? slide : 0) - bend * s * s, q.ty, m) - lift;
+        if (q.ch === ' ' && !q.w) continue;
+        const s = Math.max(0, q.x - textX), X = mix(q.x, q.tx, m), Y = mix(q.y - held + (e.i === N ? slide : 0) - bend * s * s, q.ty, m);
         if (Y < -30 || Y > H + 30) continue;
         const a = q.fade ? 1 - clamp(m * 2) : 1; if (!a) continue;
         const r = mix(-Math.atan(2 * bend * s), q.r, m), k = mix(1, q.k, m) * dpr, c = Math.cos(r) * k, n = Math.sin(r) * k;
         if (q.font !== last) ctx.font = last = q.font;
         ctx.globalAlpha = a; ctx.setTransform(c, n, -n, c, X * dpr, Y * dpr); ctx.fillText(q.ch, 0, 0);
+        if (q.w && m < 1) { ctx.globalAlpha = 1 - m; ctx.fillRect(-q.w / 2 - .3, q.size * .14, q.w + .6, 1); }
       }
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (M > .7) for (const l of leaves) {
       const a = clamp((M - l.at) / .06); if (!a) continue;
-      ctx.globalAlpha = a; ctx.font = `400 ${l.s}px ${FAM}`; ctx.fillText(l.word, l.x, l.y - lift);
+      ctx.globalAlpha = a; ctx.font = `400 ${l.s}px ${FAM}`; ctx.fillText(l.word, l.x, l.y);
     }
     ctx.globalAlpha = 1;
   }
   const start = () => {
     root.classList.add('live'); build();
     addEventListener('scroll', () => { raf = raf || requestAnimationFrame(draw); }, { passive: true });
+    toast.addEventListener('click', () => location.reload());
+    const top = () => grown && scrollY <= 0;
+    addEventListener('wheel', e => { if (e.deltaY < 0 && top()) nudge(); }, { passive: true });
+    let ty = 0; addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', e => { if (e.touches[0].clientY - ty > 24 && top()) nudge(); }, { passive: true });
+    addEventListener('keydown', e => { if (['ArrowUp', 'PageUp', 'Home'].includes(e.key) && top()) nudge(); });
     let w = innerWidth, h = innerHeight;                // ignore the small jumps of mobile toolbars
     addEventListener('resize', () => { if (innerWidth !== w || Math.abs(innerHeight - h) > 130) { w = innerWidth; h = innerHeight; build(); } });
   };
