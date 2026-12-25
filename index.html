@@ -73,22 +73,22 @@ footer{padding-block:3rem 2rem}.grove{height:260vh}.tree{height:min(96svh,125vw)
 <script>
 (() => {
   // The tree is drawn only with words from this page: each timeline entry is a
-  // bundle of text lines running from the root to its own branch; skills are leaves.
+  // single line of text running unbroken from the root to its own tip; skills are leaves.
   const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
   const items = [...document.querySelectorAll('ol li')], skills = document.querySelector('.skills'), grove = document.querySelector('.grove');
   const W = 640, H = 800, still = matchMedia('(prefers-reduced-motion:reduce)').matches, narrow = matchMedia('(max-width:800px)');
   const FONT = 'Newsreader,Georgia,serif';
-  // height where the branch leaves the trunk, then the tips of its lines
+  // one line per entry: height where it leaves the trunk, then its tip
   const shape = [
-    [430, [[318,120],[350,165],[285,170]]],
-    [640, [[62,455],[95,395],[150,475]]],
-    [625, [[560,470],[520,415],[470,485]]],
-    [580, [[600,365],[575,300],[505,375]]],
-    [560, [[38,335],[60,265],[130,340]]],
-    [510, [[565,225],[520,165],[475,265]]],
-    [490, [[95,190],[140,130],[170,250]]],
-    [450, [[455,95],[405,60],[425,170]]],
-    [440, [[205,75],[260,45],[225,150]]]
+    [430, [[322,28]]],
+    [650, [[48,470]]],
+    [640, [[592,480]]],
+    [590, [[606,345]]],
+    [575, [[40,325]]],
+    [530, [[556,205]]],
+    [515, [[92,185]]],
+    [470, [[448,92]]],
+    [455, [[196,82]]]
   ];
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   let glyphs, leaves, scale = 1, ox = 0, oy = 0, cur = [], raf = 0, prev = 0;
@@ -101,8 +101,8 @@ footer{padding-block:3rem 2rem}.grove{height:260vh}.tree{height:min(96svh,125vw)
     const rank = f => { const s = f.job === 0 ? 0 : Math.sign(f.t[0] - 320); return s * (1000 + f.y) + f.t[0] / 100; };
     fibres.sort((a, b) => rank(a) - rank(b));
     fibres.forEach((f, i) => {
-      const off = (i - (fibres.length - 1) / 2) * 3.9, sway = y => 9 * Math.sin((800 - y) / 130);
-      const pts = [], tx = y => 320 + sway(y) + off * (.62 + .38 * Math.max(0, (y - 420) / 280)) + Math.sign(off) * Math.pow(Math.max(0, (y - 690) / 100), 2) * Math.abs(off) * 1.5;
+      const off = (i - (fibres.length - 1) / 2) * 11.5 - (f.t[0] < 300 ? 5 : 0), sway = y => 9 * Math.sin((800 - y) / 130);
+      const pts = [], tx = y => 320 + sway(y) + off * (.9 + .1 * Math.max(0, (y - 420) / 280)) + Math.sign(off) * Math.pow(Math.max(0, (y - 690) / 100), 2) * Math.abs(off) * 1.3;
       for (let y = 792; y > f.y; y -= 3) pts.push([tx(y), y]);
       const [ex, ey] = f.t, x0 = tx(f.y), y0 = f.y, rise = y0 - ey, c1 = [x0, y0 - rise * .45], c2 = [ex - (ex - x0) * .45, ey + rise * .22];
       for (let k = 0; k <= 90; k++) { const t = k / 90, u = 1 - t;
@@ -111,9 +111,9 @@ footer{padding-block:3rem 2rem}.grove{height:260vh}.tree{height:min(96svh,125vw)
       const d = [0]; for (let k = 1; k < pts.length; k++) d[k] = d[k-1] + Math.hypot(pts[k][0]-pts[k-1][0], pts[k][1]-pts[k-1][1]);
       const len = d[d.length-1], li = items[f.job];
       const text = li.querySelector('h2').textContent + '. ' + li.querySelector('p').textContent + ' ';
-      let s = 0, n = Math.floor(rnd() * text.length), k = 1;
+      let s = 0, n = 0, k = 1;
       while (s < len) {
-        const along = left ? 1 - s / len : s / len, size = 9 - 1.6 * along, ch = text[n++ % text.length];
+        const along = left ? 1 - s / len : s / len, size = 10.5 - 1.5 * along, ch = text[n++ % text.length];
         ctx.font = `400 ${size}px ${FONT}`; const w = ctx.measureText(ch).width;
         const m = s + w / 2; if (m >= len) break;
         while (d[k] < m) k++;
@@ -124,7 +124,7 @@ footer{padding-block:3rem 2rem}.grove{height:260vh}.tree{height:min(96svh,125vw)
     });
     const words = skills.querySelector('p').textContent.replace(/\.$/, '').split(', ').concat(['Turkish', 'English']);
     const boxes = [];
-    for (let n = 0, tries = 0; n < 230 && tries < 14000; tries++) {
+    for (let n = 0, tries = 0; n < 120 && tries < 14000; tries++) {
       const f = fibres[Math.floor(rnd() * fibres.length)], ang = rnd() * 6.283, rad = 78 * Math.sqrt(rnd());
       const word = words[n % words.length], size = 8 + rnd() * rnd() * 9;
       ctx.font = `400 ${size}px ${FONT}`;
@@ -152,18 +152,18 @@ footer{padding-block:3rem 2rem}.grove{height:260vh}.tree{height:min(96svh,125vw)
   function draw() {
     const dpr = Math.min(devicePixelRatio || 1, 2), k = dpr * scale;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     let last = 0;
     for (const g of glyphs) {
       if (!cur[g.job] || g.at > cur[g.job]) continue;
       const size = Math.round(g.size * 4) / 4; if (size !== last) ctx.font = `400 ${last = size}px ${FONT}`;
       const c = Math.cos(g.r) * k, s = Math.sin(g.r) * k;
-      ctx.setTransform(c, s, -s, c, (g.x * scale + ox) * dpr, (g.y * scale + oy) * dpr); ctx.fillText(g.ch, 0, 0);
+      ctx.setTransform(c, s, -s, c, (g.x * scale + ox) * dpr, (g.y * scale + oy) * dpr); ctx.fillText(g.ch, 0, size * .23);
     }
     ctx.setTransform(k, 0, 0, k, ox * dpr, oy * dpr);
     for (const l of leaves) {
       const o = clamp((cur[l.job] - l.at) / .08); if (!o) continue;
-      ctx.globalAlpha = o; ctx.font = `400 ${l.size}px ${FONT}`; ctx.fillText(l.word, l.x, l.y);
+      ctx.globalAlpha = o; ctx.font = `400 ${l.size}px ${FONT}`; ctx.fillText(l.word, l.x, l.y + l.size * .25);
     }
     ctx.globalAlpha = 1;
   }
