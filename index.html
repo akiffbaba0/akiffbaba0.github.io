@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehmet Akif Baba</title>
+<meta name="description" content="Associate AI Engineer and industrial engineer in Istanbul. I build AI tools and automations for sales and marketing operations.">
+<meta property="og:title" content="Mehmet Akif Baba">
+<meta property="og:description" content="Associate AI Engineer and industrial engineer in Istanbul.">
+<meta property="og:url" content="https://akiffbaba0.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232448c8' d='M2 5h14v6H2zM9 13h14v6H9z'/%3E%3Cpath fill='%23f0b323' d='M18 21h12v6H18z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Shantell+Sans:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e3ebf2;--ink:#14213d;--soft:#4a5878;--grid:#c2cfdd;--blue:#2448c8;--gold:#f0b323;--pencil:#b3263a;--other:#8697b3;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#14213d;--ink:#e9eff7;--soft:#aebbd3;--grid:#31426a;--blue:#7d9bff;--gold:#f5c04a;--pencil:#ff9ba6;--other:#7587ab;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif}
+.wrap{max-width:70rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:var(--blue)}
+a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{padding-block:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+header nav{display:flex;gap:1.5rem}
+.name{font-weight:700}
+.hero{padding-block:clamp(3rem,9vw,7rem) clamp(3rem,7vw,5rem)}
+h1{font-size:clamp(2.5rem,7.4vw,5.75rem);line-height:1;font-weight:750;font-stretch:112%;letter-spacing:-.03em;max-width:14ch;text-wrap:balance}
+.hero p{margin-top:1.75rem;max-width:36rem;font-size:1.25rem;line-height:1.5}
+h2{font-size:1.75rem;line-height:1.2;font-weight:700;font-stretch:108%;letter-spacing:-.01em}
+.hint{color:var(--soft);margin:.35rem 0 1.75rem}
+.chart{--cols:16rem 1fr 11rem;--gap:1.5rem}
+.years,summary{display:grid;grid-template-columns:var(--cols);gap:var(--gap)}
+.scale{grid-column:2;position:relative;height:1.75rem;color:var(--soft);font-size:.875rem}
+.scale span{position:absolute;left:calc(var(--m)/76*100%);padding-left:.3rem}
+details{border-top:1px solid var(--grid)}
+summary{list-style:none;cursor:pointer;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:hover strong{color:var(--blue)}
+.who{padding-block:.8rem;line-height:1.3}
+.who strong,.who span{display:block}
+.who span,.when{color:var(--soft);font-size:.9375rem}
+.track{position:relative;align-self:stretch;min-height:2rem;background:linear-gradient(var(--grid),var(--grid)) 5.263% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 21.053% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 36.842% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 52.632% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 68.421% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 84.211% 0/1px 100% no-repeat}
+.bar{position:absolute;top:50%;height:1.25rem;translate:0 -50%;left:calc(var(--a)/76*100%);width:calc((var(--b) - var(--a))/76*100%);background:var(--blue)}
+.bar.now{background:var(--gold)}
+.bar.other{background:var(--other)}
+.bar.study{background:none;border:2px solid var(--blue)}
+details ul{padding:.1rem 0 1.25rem 1.1rem;margin-left:calc(16rem + var(--gap));max-width:40rem}
+.note{font:500 1.0625rem/1.4 "Shantell Sans",cursive;color:var(--pencil);margin-left:calc(16rem + var(--gap));padding-bottom:1rem;max-width:34rem}
+.tools{padding-block:clamp(4rem,9vw,7rem);display:grid;grid-template-columns:16rem 1fr;gap:1.5rem}
+dl{display:grid;gap:1.25rem}
+dt{font-weight:700}dd{max-width:38rem}
+footer{border-top:6px solid var(--gold);padding-block:3rem 4rem}
+footer p{font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.25;font-weight:600;max-width:26ch}
+footer div{display:flex;gap:2rem;margin-top:1.5rem;font-size:1.125rem}
+@media(max-width:800px){
+.years,summary{grid-template-columns:1fr;gap:0}.scale{grid-column:1}
+.who{padding-bottom:.25rem}.track{order:3;min-height:2.25rem;margin-bottom:.4rem}.bar{height:1rem}
+.scale{font-size:.75rem}.scale span{padding-left:.15rem}
+details ul,.note{margin-left:0}.tools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.bar{animation:run .9s cubic-bezier(.2,.7,.2,1) backwards}@keyframes run{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="name">Mehmet Akif Baba</span>
+  <nav aria-label="Profiles"><a href="https://github.com/akiffbaba0">GitHub</a><a href="https://www.linkedin.com/in/mehmet-akif-baba-b90047225/">LinkedIn</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>I look for the slow step, then automate it.</h1>
+    <p>I'm an industrial engineer working as an Associate AI Engineer in the CEO's Office at Feedback4E in Istanbul. I build AI tools and automations for sales and marketing operations.</p>
+  </section>
+  <section aria-labelledby="path">
+    <h2 id="path">How I got here, to scale</h2>
+    <p class="hint">Select a row to see what I did there.</p>
+    <div class="chart">
+      <div class="years" aria-hidden="true"><div class="scale"><span style="--m:4">2021</span><span style="--m:16">2022</span><span style="--m:28">2023</span><span style="--m:40">2024</span><span style="--m:52">2025</span><span style="--m:64">2026</span></div></div>
+      <details open>
+        <summary>
+          <span class="who"><strong>Feedback4E</strong><span>Associate AI Engineer, CEO's Office</span></span>
+          <span class="track"><span class="bar work now" style="--a:71;--b:76"></span></span>
+          <span class="when">Aug 2026 to now</span>
+        </summary>
+        <ul><li>Design and deploy AI solutions for sales and marketing operations, working directly with the CEO's office.</li><li>Own cross-functional projects from scoping to delivery across sales, marketing and operations.</li></ul>
+      </details>
+      <details>
+        <summary>
+          <span class="who"><strong>xAI</strong><span>AI Trainer</span></span>
+          <span class="track"><span class="bar work" style="--a:64;--b:68"></span></span>
+          <span class="when">Jan to Apr 2026</span>
+        </summary>
+        <ul><li>Evaluated AI model outputs across projects and domains, including software engineering solutions, code quality and technical problem solving.</li></ul>
+      </details>
+      <details>
+        <summary>
+          <span class="who"><strong>Yeni-Koza</strong><span>Product-Data Analyst Intern</span></span>
+          <span class="track"><span class="bar work" style="--a:59;--b:61"></span></span>
+          <span class="when">Aug to Sep 2025</span>
+        </summary>
+        <ul><li>Segmented customers from the database to inform product and UX decisions for a mobile application.</li></ul>
+      </details>
+      <details>
+        <summary>
+          <span class="who"><strong>Prodify App Studio</strong><span>Product Management, part-time</span></span>
+          <span class="track"><span class="bar work" style="--a:54;--b:58"></span></span>
+          <span class="when">Mar to Jun 2025</span>
+        </summary>
+        <ul><li>Ran user research and competitor analysis to shape the roadmap of a mobile app.</li><li>Improved the onboarding funnel through A/B tests and UX iteration.</li></ul>
+      </details>
+      <details>
+        <summary>
+          <span class="who"><strong>Pfizer</strong><span>Market Access &amp; Pricing, part-time</span></span>
+          <span class="track"><span class="bar work" style="--a:47;--b:54"></span></span>
+          <span class="when">Aug 2024 to Feb 2025</span>
+        </summary>
+        <ul><li>Contributed to a Power Automate submission workflow that reduced manual work in seasonal regulatory filings.</li><li>Analysed historical pricing data for generic and originator drugs.</li></ul>
+      </details>
+      <p class="note">Automation came before AI for me: rules first, models later.</p>
+      <details>
+        <summary>
+          <span class="who"><strong>Istanbul Gold Refinery</strong><span>Production Analysis &amp; Management, part-time</span></span>
+          <span class="track"><span class="bar work" style="--a:36;--b:45"></span></span>
+          <span class="when">Sep 2023 to May 2024</span>
+        </summary>
+        <ul><li>Ran time studies on the production line, found bottlenecks and proposed changes projected to raise throughput by about 12%.</li><li>Mapped how departments influence each other and recommended structural changes.</li></ul>
+      </details>
+      <p class="note">The question has stayed the same since: where does the work wait?</p>
+      <details>
+        <summary>
+          <span class="who"><strong>Awqaf SA</strong><span>Volunteer, Cape Town</span></span>
+          <span class="track"><span class="bar other" style="--a:23;--b:25"></span></span>
+          <span class="when">Aug to Sep 2022</span>
+        </summary>
+        <ul><li>Supported community outreach and administration at a non-profit endowment organisation.</li></ul>
+      </details>
+      <details>
+        <summary>
+          <span class="who"><strong>Kharon Café &amp; Bar</strong><span>Bartender</span></span>
+          <span class="track"><span class="bar other" style="--a:15;--b:30"></span></span>
+          <span class="when">Dec 2021 to Feb 2023</span>
+        </summary>
+        <ul><li>Tended bar and coordinated the team during peak hours.</li></ul>
+      </details>
+      <p class="note">Peak hour is a scheduling problem too.</p>
+      <details>
+        <summary>
+          <span class="who"><strong>Istanbul Technical University</strong><span>BSc Industrial Engineering</span></span>
+          <span class="track"><span class="bar study" style="--a:0;--b:68"></span></span>
+          <span class="when">Sep 2020 to Apr 2026</span>
+        </summary>
+        <ul><li>Bachelor of Science in Industrial Engineering. Every job on this chart except the current one happened alongside the degree.</li></ul>
+      </details>
+    </div>
+  </section>
+  <section class="tools" aria-labelledby="tools">
+    <h2 id="tools">What I work with</h2>
+    <dl>
+      <div><dt>AI and automation</dt><dd>Prompt engineering, model evaluation, AI-native workflows, n8n, Power Automate</dd></div>
+      <div><dt>Data</dt><dd>Python, SQL, supervised machine learning, data visualisation</dd></div>
+      <div><dt>Product and process</dt><dd>User research, A/B testing, roadmap planning, time studies</dd></div>
+      <div><dt>Certificates</dt><dd>IBM Data Analyst, IBM Data Science, HubX Performance Marketing, 1C:Enterprise ERP</dd></div>
+      <div><dt>Languages</dt><dd>Turkish (native), English (fluent, IELTS Academic 7.5)</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Have a process with a slow step? Send me a message.</p>
+  <div><a href="https://www.linkedin.com/in/mehmet-akif-baba-b90047225/">Message me on LinkedIn</a></div>
+</footer>
+</body>
+</html>
