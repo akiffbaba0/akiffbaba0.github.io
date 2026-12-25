@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mehmet Akif Baba</title>
-<meta name="description" content="Associate AI Engineer and industrial engineer in Istanbul.">
+<meta name="description" content="Free Agent: Building apps and AI native growth infra">
 <meta property="og:title" content="Mehmet Akif Baba">
-<meta property="og:description" content="Associate AI Engineer and industrial engineer in Istanbul.">
+<meta property="og:description" content="Free Agent: Building apps and AI native growth infra">
 <meta property="og:url" content="https://akiffbaba0.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 30V6M16 20 6 11M16 16l10-9' stroke='%23000' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,172 +15,229 @@
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff;color:#000;font:400 1.125rem/1.55 Newsreader,Georgia,serif}
+body{background:#fff;color:#000;font:400 1.125rem/1.5 Newsreader,Georgia,serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid #000;outline-offset:4px}
-.page{max-width:76rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,29rem) minmax(0,1fr);gap:clamp(2rem,5vw,5rem)}
-header{min-height:78vh;padding-top:22vh}
-h1{font-size:clamp(2.25rem,4vw,3rem);line-height:1.1;font-weight:400;letter-spacing:-.02em}
-header p{margin-top:1.25rem}
-.links{display:flex;gap:1.5rem}
-ol{list-style:none;border-left:1px solid #000}
-li{position:relative;padding:0 0 5.5rem 2rem}
-li::before{content:"";position:absolute;left:-4px;top:.6em;width:7px;height:7px;border-radius:50%;background:#000}
-li:last-child{padding-bottom:0}
-time{display:block}
+header{text-align:center;padding:24vh 1.25rem 5rem}
+h1{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.1;font-weight:400;letter-spacing:-.02em}
+header p{margin-top:1.1rem}
+.links{display:flex;gap:1.5rem;justify-content:center}
+ol{--u:46px;--x:26rem;--text:190px;list-style:none;position:relative;height:calc(76*var(--u));max-width:70rem;margin-inline:auto;font-variant-ligatures:none;font-kerning:none}
+ol::before{content:"";position:absolute;left:var(--x);top:0;bottom:0;border-left:1px solid}
+li{position:absolute;left:calc(var(--x) + var(--text));right:1.25rem;top:calc((76 - var(--to))*var(--u) - 2.6rem)}
+li p{max-width:25rem;margin-top:.5rem}
+.degree{left:1.25rem;right:auto;width:calc(var(--x) - 7rem);top:calc((76 - var(--to))*var(--u));bottom:0;text-align:right}
+.degree div{position:sticky;top:36vh}
+.degree p{margin-left:auto;max-width:18rem}
+time{display:block;font-size:1rem}
 h2{font-size:1.5rem;line-height:1.25;font-weight:500}
-li p{margin-top:.6rem}
-.skills{padding-top:9rem}
-.skills p{margin-top:.75rem}
-footer{padding-block:5rem 22vh}
-.tree{position:sticky;top:0;height:100vh;height:100svh}
-canvas{display:block;width:100%;height:100%}
-@media(max-width:800px){
-.page{display:block}header{min-height:0;padding-block:18vh 5rem}li{padding-bottom:3.5rem}.skills{padding-top:5rem}
-footer{padding-block:3rem 2rem}.grove{height:260vh}.tree{height:min(96svh,125vw);top:calc(50svh - min(48svh,62.5vw))}}
-@media(max-width:800px) and (prefers-reduced-motion:reduce){.grove{height:auto}}
+.note{font-style:italic}
+.years,.live .years{position:static;color:#000}
+.years span{position:absolute;right:calc(100% - var(--x) + .9rem);bottom:calc(var(--m)*var(--u));font-size:.9375rem;line-height:1;transform:translateY(50%)}
+.grove{display:none}
+.after{text-align:center;padding:6rem 1.25rem 20vh}
+.after p{max-width:36rem;margin:.75rem auto 0}
+canvas{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
+.live canvas,.live .grove{display:block}
+.live .grove{height:200vh}
+.live li{color:transparent}.live li ::selection{color:#fff;background:#000}
+.live ol::before{display:none}
+@media(max-width:760px){
+header{text-align:left;padding:18vh 1.25rem 4rem}.links{justify-content:flex-start}
+ol{--u:50px;--x:3.25rem;--text:62px}
+.degree{left:calc(var(--x) + var(--text));right:1.25rem;width:auto;top:auto;bottom:2rem;text-align:left}
+.degree div{position:static}.degree p{margin-left:0}
+.years span{right:auto;left:.9rem}
+}
 </style>
 </head>
 <body>
-<div class="page">
+<canvas aria-hidden="true"></canvas>
+<header>
+  <h1>Mehmet Akif Baba</h1>
+  <p>Free Agent: Building apps and AI native growth infra</p>
+  <p class="links"><a href="https://www.linkedin.com/in/mehmet-akif-baba-b90047225/">LinkedIn</a><a href="https://github.com/akiffbaba0">GitHub</a></p>
+</header>
 <main>
-  <header>
-    <h1>Mehmet Akif Baba</h1>
-    <p>Industrial engineer, working as an Associate AI Engineer in the CEO's Office at Feedback4E in Istanbul.</p>
-    <p class="links"><a href="https://www.linkedin.com/in/mehmet-akif-baba-b90047225/">LinkedIn</a><a href="https://github.com/akiffbaba0">GitHub</a></p>
-  </header>
-  <ol>
-    <li><time>2020 to 2026</time><h2>Istanbul Technical University</h2><p>BSc in Industrial Engineering.</p></li>
-    <li><time>2021 to 2023</time><h2>Kharon Café &amp; Bar</h2><p>Tended bar and coordinated the team during peak hours.</p></li>
-    <li><time>2022</time><h2>Awqaf SA, Cape Town</h2><p>Volunteered in community outreach and administration.</p></li>
-    <li><time>2023 to 2024</time><h2>Istanbul Gold Refinery</h2><p>Ran time studies on the production line, found bottlenecks and proposed changes projected to raise throughput by about 12%.</p></li>
-    <li><time>2024 to 2025</time><h2>Pfizer</h2><p>Market access and pricing. Contributed to an automated submission workflow for regulatory filings.</p></li>
-    <li><time>2025</time><h2>Prodify App Studio</h2><p>Product management. User research, competitor analysis and A/B tests on onboarding.</p></li>
-    <li><time>2025</time><h2>Yeni-Koza</h2><p>Segmented customers from the database to inform product and UX decisions.</p></li>
-    <li><time>2026</time><h2>xAI</h2><p>Evaluated AI model outputs, including software engineering solutions and code quality.</p></li>
-    <li><time>2026 to now</time><h2>Feedback4E</h2><p>Design and deploy AI solutions for sales and marketing, working directly with the CEO's office.</p></li>
+  <ol reversed>
+    <li data-from="71" data-lane="0" style="--to:76"><time>2026 to now</time><h2>Feedback4E</h2><p>Design and deploy AI solutions for sales and marketing, working directly with the CEO's office.</p><p class="note">Still looking for bottlenecks, now in sales and marketing.</p></li>
+    <li data-from="64" data-lane="1" style="--to:68"><time>2026</time><h2>xAI</h2><p>Evaluated AI model outputs, including software engineering solutions and code quality.</p></li>
+    <li data-from="59" data-lane="1" style="--to:61"><time>2025</time><h2>Yeni-Koza</h2><p>Segmented customers from the database to inform product and UX decisions.</p></li>
+    <li data-from="54" data-lane="1" style="--to:58"><time>2025</time><h2>Prodify App Studio</h2><p>Product management. User research, competitor analysis and A/B tests on onboarding.</p></li>
+    <li data-from="47" data-lane="1" style="--to:54"><time>2024 to 2025</time><h2>Pfizer</h2><p>Market access and pricing. Contributed to an automated submission workflow for regulatory filings.</p><p class="note">Automation came before AI for me: rules first, models later.</p></li>
+    <li data-from="36" data-lane="1" style="--to:45"><time>2023 to 2024</time><h2>Istanbul Gold Refinery</h2><p>Ran time studies on the production line and proposed changes projected to raise throughput by about 12%.</p><p class="note">The question has stayed the same since: where does the work wait?</p></li>
+    <li data-from="13" data-lane="1" style="--to:34"><time>2021 to 2023</time><h2>Private tutoring</h2><p>Taught private lessons alongside the bar and the degree.</p></li>
+    <li data-from="15" data-lane="2" style="--to:30"><time>2021 to 2023</time><h2>Kharon Café &amp; Bar</h2><p>Tended bar and coordinated the team during peak hours.</p><p class="note">Peak hour is a scheduling problem too.</p></li>
+    <li data-from="23" data-lane="3" style="--to:25"><time>2022</time><h2>Awqaf SA, Cape Town</h2><p>Volunteered in community outreach and administration.</p></li>
+    <li class="years" role="presentation" aria-hidden="true"><span style="--m:0">2020</span><span style="--m:4">2021</span><span style="--m:16">2022</span><span style="--m:28">2023</span><span style="--m:40">2024</span><span style="--m:52">2025</span><span style="--m:64">2026</span></li>
+    <li class="degree" style="--to:68"><div><time>2020 to 2026</time><h2>Istanbul Technical University</h2><p>BSc in Industrial Engineering.</p><p>Focus: optimisation, scheduling, forecasting and process analysis.</p></div></li>
   </ol>
-  <section class="skills">
+  <div class="grove"></div>
+  <section class="after">
     <h2>What I work with</h2>
-    <p>Python, SQL, n8n, prompt engineering, model evaluation, machine learning, data visualisation, user research, A/B testing, roadmap planning, time studies.</p>
+    <p class="skills">Python, SQL, n8n, prompt engineering, model evaluation, machine learning, data visualisation, user research, A/B testing, roadmap planning, time studies.</p>
     <p>Turkish and English.</p>
+    <p><a href="https://www.linkedin.com/in/mehmet-akif-baba-b90047225/">Write to me on LinkedIn</a></p>
   </section>
-  <footer><a href="https://www.linkedin.com/in/mehmet-akif-baba-b90047225/">Write to me on LinkedIn</a></footer>
 </main>
-<div class="grove" aria-hidden="true"><div class="tree"><canvas></canvas></div></div>
-</div>
 <script>
 (() => {
-  // The tree is drawn only with words from this page: each timeline entry is a
-  // single line of text running unbroken from the root to its own tip; skills are leaves.
-  const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
-  const items = [...document.querySelectorAll('ol li')], skills = document.querySelector('.skills'), grove = document.querySelector('.grove');
-  const W = 640, H = 800, still = matchMedia('(prefers-reduced-motion:reduce)').matches, narrow = matchMedia('(max-width:800px)');
-  const FONT = 'Newsreader,Georgia,serif';
-  // one line per entry: height where it leaves the trunk, then its tip
-  const shape = [
-    [430, [[322,28]]],
-    [650, [[48,470]]],
-    [640, [[592,480]]],
-    [590, [[606,345]]],
-    [575, [[40,325]]],
-    [530, [[556,205]]],
-    [515, [[92,185]]],
-    [470, [[448,92]]],
-    [455, [[196,82]]]
-  ];
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  let glyphs, leaves, scale = 1, ox = 0, oy = 0, cur = [], raf = 0, prev = 0;
+  // The timeline is the tree. Every letter below is read from the page, drawn where the
+  // page puts it, and moved to its place on a branch as the reader scrolls.
+  const cv = document.querySelector('canvas'), ctx = cv.getContext('2d'), root = document.documentElement;
+  const ol = document.querySelector('ol'), items = [...ol.querySelectorAll('li:not(.years)')], N = items.length - 1, years = ol.querySelector('.years'), after = document.querySelector('.after');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, FAM = 'Newsreader,Georgia,serif';
+  // per entry, newest first: side, height where it leaves the trunk, tip (x: share of half width, y: share of height)
+  const wide = [[1,.46,.26,.02],[-1,.52,.40,.06],[1,.57,.62,.13],[-1,.62,.74,.23],[1,.67,.84,.29],[-1,.74,.93,.42],[1,.78,.92,.46],[-1,.88,.86,.64],[1,.90,.80,.64]];
+  const slim = wide.map(([s, d, x, y]) => [s, d, Math.max(x, .42), y]);
+  const clamp = v => Math.min(1, Math.max(0, v)), smooth = v => v * v * (3 - 2 * v), mix = (a, b, t) => a + (b - a) * t;
+  let W, H, dpr, entries, leaves, trunkX, textX, olBottom, degree, S0, span, E, raf = 0;
 
-  function build() {
-    seed = 11; glyphs = []; leaves = [];
-    const fibres = [];
-    shape.forEach(([y, tips], job) => tips.forEach(t => fibres.push({ job, y, t })));
-    // left-going lines sit on the left of the trunk, lowest branches outermost
-    const rank = f => { const s = f.job === 0 ? 0 : Math.sign(f.t[0] - 320); return s * (1000 + f.y) + f.t[0] / 100; };
-    fibres.sort((a, b) => rank(a) - rank(b));
-    fibres.forEach((f, i) => {
-      const off = (i - (fibres.length - 1) / 2) * 11.5 - (f.t[0] < 300 ? 5 : 0), sway = y => 9 * Math.sin((800 - y) / 130);
-      const pts = [], tx = y => 320 + sway(y) + off * (.9 + .1 * Math.max(0, (y - 420) / 280)) + Math.sign(off) * Math.pow(Math.max(0, (y - 690) / 100), 2) * Math.abs(off) * 1.3;
-      for (let y = 792; y > f.y; y -= 3) pts.push([tx(y), y]);
-      const [ex, ey] = f.t, x0 = tx(f.y), y0 = f.y, rise = y0 - ey, c1 = [x0, y0 - rise * .45], c2 = [ex - (ex - x0) * .45, ey + rise * .22];
-      for (let k = 0; k <= 90; k++) { const t = k / 90, u = 1 - t;
-        pts.push([0, 1].map(a => u*u*u*[x0,y0][a] + 3*u*u*t*c1[a] + 3*u*t*t*c2[a] + t*t*t*f.t[a])); }
-      const left = ex < x0 - 25; if (left) pts.reverse();       // keeps left branches readable
-      const d = [0]; for (let k = 1; k < pts.length; k++) d[k] = d[k-1] + Math.hypot(pts[k][0]-pts[k-1][0], pts[k][1]-pts[k-1][1]);
-      const len = d[d.length-1], li = items[f.job];
-      const text = li.querySelector('h2').textContent + '. ' + li.querySelector('p').textContent + ' ';
-      let s = 0, n = 0, k = 1;
-      while (s < len) {
-        const along = left ? 1 - s / len : s / len, size = 10.5 - 1.5 * along, ch = text[n++ % text.length];
-        ctx.font = `400 ${size}px ${FONT}`; const w = ctx.measureText(ch).width;
-        const m = s + w / 2; if (m >= len) break;
-        while (d[k] < m) k++;
-        const a = pts[k-1], b = pts[k], q = (m - d[k-1]) / (d[k] - d[k-1] || 1);
-        if (ch !== ' ') glyphs.push({ ch, size, job: f.job, at: along, x: a[0]+(b[0]-a[0])*q, y: a[1]+(b[1]-a[1])*q, r: Math.atan2(b[1]-a[1], b[0]-a[0]) });
-        s += w;
-      }
-    });
-    const words = skills.querySelector('p').textContent.replace(/\.$/, '').split(', ').concat(['Turkish', 'English']);
-    const boxes = [];
-    for (let n = 0, tries = 0; n < 120 && tries < 14000; tries++) {
-      const f = fibres[Math.floor(rnd() * fibres.length)], ang = rnd() * 6.283, rad = 78 * Math.sqrt(rnd());
-      const word = words[n % words.length], size = 8 + rnd() * rnd() * 9;
-      ctx.font = `400 ${size}px ${FONT}`;
-      const w = ctx.measureText(word).width, x = f.t[0] + Math.cos(ang) * rad * 1.1, y = f.t[1] + Math.sin(ang) * rad * .8, h = size * .8;
-      const B = [x - w/2 - 2, y - h/2 - 1, x + w/2 + 2, y + h/2 + 1];
-      if (B[0] < 2 || B[2] > W - 2 || B[1] < 4) continue;
-      if (boxes.some(b => B[0] < b[2] && B[2] > b[0] && B[1] < b[3] && B[3] > b[1])) continue;
-      if (glyphs.some(g => g.x > B[0]-3 && g.x < B[2]+3 && g.y > B[1]-3 && g.y < B[3]+3)) continue;
-      boxes.push(B); leaves.push({ word, size, x, y, job: n % 3 ? 9 : f.job, at: n % 3 ? rnd() * .9 : .8 + rnd() * .1 }); n++;
+  function letters(el) {                       // position of every letter as laid out by the browser
+    const cs = getComputedStyle(el), size = parseFloat(cs.fontSize), out = [], range = document.createRange();
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${size}px ${FAM}`; ctx.font = font;
+    const m = ctx.measureText('x'), up = m.fontBoundingBoxAscent / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
+    const node = el.firstChild, text = node.data;
+    for (let i = 0; i < text.length; i++) {
+      range.setStart(node, i); range.setEnd(node, i + 1); const r = range.getBoundingClientRect();
+      out.push({ ch: text[i], font, size, x: r.left + r.width / 2, y: r.top + scrollY + r.height * up });
     }
+    return out;
   }
-  const clamp = v => Math.min(1, Math.max(0, v));
-  function goals() {
-    if (still) return Array(10).fill(1);
-    const vh = innerHeight, y = scrollY, end = document.documentElement.scrollHeight - vh;
-    if (narrow.matches) {
-      const top = grove.getBoundingClientRect().top + y - vh * .5, p = clamp((y - top) / (end - top - 40)) * 10.6;
-      return Array.from({ length: 10 }, (_, i) => clamp((p - i) / 1.6));
-    }
-    return [...items, skills].map((el, i) => {
-      const t = el.getBoundingClientRect().top + y, b = Math.min(t - vh * .3, end - 20), a = Math.min(t - vh * .85, b - vh * .3);
-      return Math.max(i ? 0 : .12, clamp((y - a) / (b - a)));
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const vh = innerHeight, small = W <= 760, box = ol.getBoundingClientRect();
+    olBottom = box.bottom + scrollY; 
+    const css = getComputedStyle(items[0]), unit = box.height / 76, lane = small ? 13 : 46;
+    textX = items[0].getBoundingClientRect().left; trunkX = textX - parseFloat(css.getPropertyValue('--text'));
+    S0 = olBottom - vh * .82; span = vh * 1.35; E = after.getBoundingClientRect().top + scrollY - vh;
+    const cx = W / 2, half = Math.min(W / 2 - 14, vh * .8), top = vh * (small ? .16 : .05), tall = vh * (small ? .62 : .80), ground = top + tall;
+    const big = small ? 11 : Math.min(19, vh * .021), body = small ? 7.5 : Math.min(12.5, vh * .0138), gap = small ? 20 : 46;
+    const order = [7, 5, 3, 1, 0, 2, 4, 6, 8];   // left to right inside the trunk
+    entries = items.map((li, i) => {
+      const holder = i === N ? li.firstElementChild : li, parts = [...holder.children].map(el => ({ el, g: letters(el) })), g = parts.flatMap(p => p.g), title = parts[1].g;
+      const e = { g, y: title[0].y + title[0].size * .3, i };
+      e.reach = Math.max(...title.map(q => q.x)) + 14 - textX;
+      parts[0].g.forEach(q => q.fade = 1);
+      const width = (q, s) => { ctx.font = q.font; return ctx.measureText(q.ch).width * s / q.size; };
+      if (i === N) {                                    // the degree is the trunk, and the ground it stands on
+        const b = holder.getBoundingClientRect(), nat = box.top + scrollY + 8 * unit;
+        e.top = b.top + scrollY; e.tall = b.height; e.stick = small ? null : vh * .36; e.nat = nat; degree = e;
+        e.tree = []; for (let k = 0; k <= 40; k++) e.tree.push([cx, mix(ground, top + tall * .48, k / 40)]);
+        let y = ground + big * 1.5;
+        for (const p of parts.slice(1)) {
+          const s = p.el.tagName === 'H2' ? big : body, w = p.g.map(q => width(q, s)); let x = cx - w.reduce((a, b) => a + b, 0) / 2;
+          p.g.forEach((q, k) => { q.tx = x + w[k] / 2; q.ty = y; q.r = 0; q.k = s / q.size; x += w[k]; }); y += body * 1.6;
+        }
+        parts[0].g.forEach(q => { q.tx = cx; q.ty = ground; q.r = 0; q.k = .5; });
+        return e;
+      }
+      const [side, dv, tu, tv] = (small ? slim : wide)[i], off = (order.indexOf(i) - 4) * (small ? 2 : 3.2);
+      const D = [cx + off, top + tall * dv], T = [cx + side * half * tu, top + tall * tv], rise = D[1] - T[1];
+      const c1 = [D[0], D[1] - rise * .5], c2 = [T[0] - (T[0] - D[0]) * .5, T[1] + rise * .16], curve = [];
+      for (let k = 0; k <= 120; k++) { const t = k / 120, u = 1 - t; curve.push([0, 1].map(a => u*u*u*D[a] + 3*u*u*t*c1[a] + 3*u*t*t*c2[a] + t*t*t*T[a])); }
+      const stem = []; for (let k = 0; k <= 40; k++) { const t = k / 40; stem.push([cx + off * (1 + 3.2 * Math.pow(Math.max(0, 1 - t * 2.2), 2)), mix(ground, D[1], t)]); }
+      e.tree = stem.concat(curve); e.tip = T;
+      // on the timeline: leave the degree at the start date, run beside it, turn towards the text at the end date
+      const y0 = olBottom - unit * li.dataset.from, y1 = e.y, lx = trunkX + lane * li.dataset.lane, R = small ? 10 : 20, F = Math.min(unit * 1.1, (y0 - y1) * .5), raw = [];
+      if (lx > trunkX) for (let k = 0; k <= 30; k++) { const t = k / 30; raw.push([mix(trunkX, lx, smooth(t)), y0 - F * t]); } else raw.push([trunkX, y0]);
+      raw.push([lx, y1 + R]); for (let k = 1; k <= 12; k++) { const a = k / 12 * Math.PI / 2; raw.push([lx + R * (1 - Math.cos(a)), y1 + R * (1 - Math.sin(a))]); }
+      raw.push([textX - (small ? 5 : 12), y1]);
+      const al = [0]; for (let k = 1; k < raw.length; k++) al[k] = al[k-1] + Math.hypot(raw[k][0]-raw[k-1][0], raw[k][1]-raw[k-1][1]);
+      e.path = []; for (let n = 0, k = 1; n <= 90; n++) { const m = al.at(-1) * n / 90; while (k < al.length - 1 && al[k] < m) k++; const f = (m - al[k-1]) / (al[k] - al[k-1] || 1); e.path.push([mix(raw[k-1][0], raw[k][0], f), mix(raw[k-1][1], raw[k][1], f)]); }
+      e.start = y0;
+      let run = curve.filter(p => Math.abs(p[0] - cx) > gap); if (side < 0) run.reverse();
+      const d = [0]; for (let k = 1; k < run.length; k++) d[k] = d[k-1] + Math.hypot(run[k][0]-run[k-1][0], run[k][1]-run[k-1][1]);
+      const L = d.at(-1);
+      const place = (row, s, drop) => {                 // set one row of letters along the branch
+        const w = row.map(q => width(q, s)), total = w.reduce((a, b) => a + b, 0); let at = side < 0 ? L - total : 0, k = 1;
+        row.forEach((q, n) => {
+          const m = at + w[n] / 2; while (k < run.length - 1 && d[k] < m) k++;
+          const a = run[k-1], b = run[k], f = (m - d[k-1]) / (d[k] - d[k-1] || 1), r = Math.atan2(b[1]-a[1], b[0]-a[0]);
+          q.tx = mix(a[0], b[0], f) - Math.sin(r) * drop; q.ty = mix(a[1], b[1], f) + Math.cos(r) * drop; q.r = r; q.k = s / q.size; at += w[n];
+        });
+      };
+      place(title, big, -4); place(parts[0].g, big * .6, -4);
+      let drop = body * 1.05;
+      for (const p of parts.slice(2)) {
+        if (small && p.el.className !== 'note') { place(p.g, 4, drop); p.g.forEach(q => q.fade = 1); continue; }
+        let row = [], used = 0, word = [], ww = 0; const rows = [];
+        const push = () => { if (used + ww > L && row.length) { rows.push(row); row = []; used = 0; } row = row.concat(word); used += ww; word = []; ww = 0; };
+        for (const q of p.g) { word.push(q); ww += width(q, body); if (q.ch === ' ') push(); } push(); rows.push(row);
+        for (const r of rows) { place(r, body, drop); drop += body * 1.15; }
+      }
+      return e;
     });
+    grow(small, body, cx, top);
+    root.classList.add('ready'); draw();
+  }
+  function grow(small, body, cx, top) {                 // skills become leaves around the tips
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const words = document.querySelector('.skills').textContent.replace(/\.$/, '').split(', ').concat('Turkish', 'English');
+    const hard = []; entries.forEach(e => { e.g.forEach(q => { if (!q.fade && q.ch !== ' ') hard.push([q.tx, q.ty - 3]); }); e.tree?.forEach(p => hard.push(p)); });
+    const pad = body * .75, boxes = []; leaves = [];
+    for (let n = 0, t = 0; n < (small ? 70 : 100) && t < 9000; t++) {
+      const tip = entries[Math.floor(rnd() * N)].tip, a = rnd() * 6.283, R = (small ? 62 : 125) * Math.sqrt(rnd()), s = body * (.8 + rnd() * rnd() * .8), word = words[n % words.length];
+      ctx.font = `400 ${s}px ${FAM}`; const w = ctx.measureText(word).width, x = tip[0] + Math.cos(a) * R * 1.15, y = tip[1] + Math.sin(a) * R * .7;
+      const b = [x - w/2 - 4, y - s, x + w/2 + 4, y + s * .5];
+      if (b[0] < 6 || b[2] > W - 6 || b[1] < 8 || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+      if (hard.some(p => p[0] > b[0]-pad && p[0] < b[2]+pad && p[1] > b[1]-pad*.6 && p[1] < b[3]+pad*.6)) continue;
+      boxes.push(b); leaves.push({ word, s, x, y, at: .74 + rnd() * .2 }); n++;
+    }
   }
   function draw() {
-    const dpr = Math.min(devicePixelRatio || 1, 2), k = dpr * scale;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    let last = 0;
-    for (const g of glyphs) {
-      if (!cur[g.job] || g.at > cur[g.job]) continue;
-      const size = Math.round(g.size * 4) / 4; if (size !== last) ctx.font = `400 ${last = size}px ${FONT}`;
-      const c = Math.cos(g.r) * k, s = Math.sin(g.r) * k;
-      ctx.setTransform(c, s, -s, c, (g.x * scale + ox) * dpr, (g.y * scale + oy) * dpr); ctx.fillText(g.ch, 0, size * .23);
+    raf = 0;
+    const y = scrollY, vh = innerHeight, held = Math.min(y, Math.max(S0, 0)), lift = Math.max(0, y - E);
+    let M = clamp((y - S0) / span); if (still) M = M > .4 ? 1 : 0;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (lift > H) return;
+    ctx.fillStyle = ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.lineJoin = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    const foot = olBottom - held;
+    years.style.opacity = 1 - clamp(M * 5);
+    // the degree stays beside the line for all six years, like position:sticky
+    const slide = degree.stick === null ? 0 : Math.min(Math.max(degree.nat - held, degree.stick), foot - degree.tall) - (degree.top - held);
+    let last = '';
+    for (const e of entries) {
+      // older entries, nearest the root, settle first
+      const m = smooth(clamp(M * 1.3 - .3 * (N - e.i) / N)), sy = e.y - held;
+      const curl = still || e.i === N ? 0 : smooth(clamp((vh * .46 - sy) / (vh * .5))), bend = curl * .00075;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1; ctx.beginPath();
+      e.tree.forEach((p, k) => {
+        let ax = trunkX, ay;
+        if (e.i === N) ay = mix(foot, e.nat - held, k / 40);
+        else if (k <= 40) ay = mix(foot, e.start - held, k / 40);
+        else if (k <= 131) { ax = e.path[k - 41][0]; ay = e.path[k - 41][1] - held; }
+        else { const s = e.reach * curl * (k - 131) / 30; ax = s > 0 ? textX + s : e.path[90][0]; ay = sy - bend * s * s; }
+        const X = mix(ax, p[0], m), Y = mix(ay, p[1], m) - lift; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+      });
+      ctx.lineWidth = e.i === N ? 3 : 1; ctx.stroke();
+      for (const q of e.g) {
+        if (q.ch === ' ') continue;
+        const s = Math.max(0, q.x - textX), X = mix(q.x, q.tx, m), Y = mix(q.y - held + (e.i === N ? slide : 0) - bend * s * s, q.ty, m) - lift;
+        if (Y < -30 || Y > H + 30) continue;
+        const a = q.fade ? 1 - clamp(m * 2) : 1; if (!a) continue;
+        const r = mix(-Math.atan(2 * bend * s), q.r, m), k = mix(1, q.k, m) * dpr, c = Math.cos(r) * k, n = Math.sin(r) * k;
+        if (q.font !== last) ctx.font = last = q.font;
+        ctx.globalAlpha = a; ctx.setTransform(c, n, -n, c, X * dpr, Y * dpr); ctx.fillText(q.ch, 0, 0);
+      }
     }
-    ctx.setTransform(k, 0, 0, k, ox * dpr, oy * dpr);
-    for (const l of leaves) {
-      const o = clamp((cur[l.job] - l.at) / .08); if (!o) continue;
-      ctx.globalAlpha = o; ctx.font = `400 ${l.size}px ${FONT}`; ctx.fillText(l.word, l.x, l.y + l.size * .25);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (M > .7) for (const l of leaves) {
+      const a = clamp((M - l.at) / .06); if (!a) continue;
+      ctx.globalAlpha = a; ctx.font = `400 ${l.s}px ${FAM}`; ctx.fillText(l.word, l.x, l.y - lift);
     }
     ctx.globalAlpha = 1;
   }
-  function tick(now) {
-    const ease = 1 - Math.exp(-Math.min(now - prev, 250) / 100); prev = now;
-    raf = 0; let moving = false;
-    goals().forEach((g, i) => { const d = g - (cur[i] || 0); if (Math.abs(d) > .002) { cur[i] = (cur[i] || 0) + d * ease; moving = true; } else cur[i] = g; });
-    draw(); if (moving) wake();
-  }
-  const wake = () => { raf = raf || requestAnimationFrame(tick); };
-  function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
-    cv.width = w * dpr; cv.height = h * dpr;
-    scale = Math.min(w / W, (h - 24) / H); ox = (w - W * scale) / 2; oy = h - H * scale; wake();
-  }
-  const start = () => { build(); size(); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', size); };
-  Promise.race([document.fonts.load('400 16px Newsreader'), new Promise(r => setTimeout(r, 2500))]).then(start, start);
+  const start = () => {
+    root.classList.add('live'); build();
+    addEventListener('scroll', () => { raf = raf || requestAnimationFrame(draw); }, { passive: true });
+    let w = innerWidth, h = innerHeight;                // ignore the small jumps of mobile toolbars
+    addEventListener('resize', () => { if (innerWidth !== w || Math.abs(innerHeight - h) > 130) { w = innerWidth; h = innerHeight; build(); } });
+  };
+  const faces = ['400', '500', 'italic 400'].map(f => document.fonts.load(f + ' 16px Newsreader'));
+  Promise.race([Promise.all(faces), new Promise(r => setTimeout(r, 2500))]).then(start, start);
 })();
 </script>
 </body>
