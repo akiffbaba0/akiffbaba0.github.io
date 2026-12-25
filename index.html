@@ -57,17 +57,6 @@ canvas{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100lvh
 .live .grove{height:160vh}
 .live li{color:transparent}.live li ::selection{color:#fff;background:#000}
 .live ol::before{display:none}
-.trail{display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.live.native .trail{display:block}
-.live.native li{color:inherit}.live.native li a{text-decoration-line:underline}
-/* phones: entries curl up near the top of the screen, driven by the browser's own scroll */
-@supports (animation-timeline:view()){@media(max-width:760px) and (prefers-reduced-motion:no-preference){
-.live.native li:not(.degree):not(.years){view-timeline:--leaf block;transform-origin:-5px 52px;animation:curl linear both;animation-timeline:--leaf;animation-range:cover calc(54vh + 52px) cover calc(104vh + 52px)}
-.live.native li:not(.degree):not(.years) h2{position:relative;width:fit-content}
-.live.native li:not(.degree):not(.years) h2::after{content:"";position:absolute;left:-5px;right:-14px;bottom:.05em;border-top:1px solid #000;transform-origin:left;transform:scaleX(0);animation:reach linear both;animation-timeline:--leaf;animation-range:cover calc(54vh + 52px) cover calc(104vh + 52px)}
-}}
-@keyframes curl{from{transform:none;animation-timing-function:ease-in-out}to{transform:rotate(-12deg)}}
-@keyframes reach{from{transform:scaleX(0);animation-timing-function:ease-in-out}to{transform:scaleX(1)}}
 @media(max-width:760px){
 header{text-align:left;padding:18vh 1.25rem 4rem}.links{justify-content:flex-start}header .about{margin-inline:0}
 ol{--u:64px;--x:3.25rem;--text:62px}
@@ -122,9 +111,7 @@ ol{--u:64px;--x:3.25rem;--text:62px}
   const wide = [[1,.46,.26,.02],[-1,.52,.40,.06],[1,.57,.62,.13],[-1,.62,.74,.23],[1,.67,.84,.29],[-1,.74,.93,.42],[1,.78,.92,.46],[-1,.88,.86,.64],[1,.90,.80,.64]];
   const slim = wide.map(([s, d, x, y]) => [s, d, Math.max(x, .42), y]);
   const clamp = v => Math.min(1, Math.max(0, v)), smooth = v => v * v * (3 - 2 * v), mix = (a, b, t) => a + (b - a) * t;
-  let W, H, dpr, entries, leaves, trunkX, textX, olBottom, degree, S0, span, raf = 0, grown = false, Y0 = 0, small = false, native = false;
-  // On phones the timeline is plain page text until the tree starts to grow, so it scrolls natively.
-  const trail = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); trail.classList.add('trail'); trail.setAttribute('aria-hidden', 'true'); ol.prepend(trail);
+  let W, H, dpr, entries, leaves, trunkX, textX, olBottom, degree, S0, span, raf = 0, grown = false, Y0 = 0;
   const hits = document.querySelector('.hits'), toast = document.querySelector('.toast');
   history.scrollRestoration = 'manual';          // a refresh always starts from the seed
 
@@ -143,7 +130,7 @@ ol{--u:64px;--x:3.25rem;--text:62px}
     const back = grown ? scrollY : null; if (grown) { root.classList.remove('grown'); grown = false; Y0 = 0; }
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    const vh = innerHeight, box = ol.getBoundingClientRect(); small = W <= 760;
+    const vh = innerHeight, small = W <= 760, box = ol.getBoundingClientRect();
     olBottom = box.bottom + scrollY; 
     const css = getComputedStyle(items[0]), unit = box.height / 76, lane = small ? 13 : 46;
     textX = items[0].getBoundingClientRect().left; trunkX = textX - parseFloat(css.getPropertyValue('--text'));
@@ -205,12 +192,6 @@ ol{--u:64px;--x:3.25rem;--text:62px}
       }
       return e;
     });
-    const ox = box.left, oy = box.top + scrollY, f = v => v.toFixed(1);
-    trail.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    trail.innerHTML = entries.map(e => {
-      const pts = e.i === N ? [[trunkX, olBottom], [trunkX, e.nat]] : [[trunkX, olBottom], [trunkX, e.start], ...e.path];
-      return `<path d="M${pts.map(p => f(p[0] - ox) + ' ' + f(p[1] - oy)).join('L')}" fill="none" stroke="#000" stroke-width="${e.i === N ? 3 : 1}" stroke-linejoin="round"/>`;
-    }).join('');
     grow(small, body, cx, top);
     root.classList.add('ready');
     if (back !== null) { settle(); scrollTo(0, back); }
@@ -254,9 +235,6 @@ ol{--u:64px;--x:3.25rem;--text:62px}
     if (!grown && scrollY >= S0 + span) settle();
     const y = Math.max(0, scrollY) + Y0, vh = innerHeight, held = Math.min(y, Math.max(S0, 0));
     let M = clamp((y - S0) / span); if (still) M = M > .4 ? 1 : 0;
-    const nat = small && !grown && M === 0;
-    if (nat !== native) { native = nat; root.classList.toggle('native', nat); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); }
-    if (nat) { years.style.opacity = 1; after.style.opacity = 0; return; }
     after.style.opacity = clamp((M - .85) / .15);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.lineJoin = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -268,7 +246,7 @@ ol{--u:64px;--x:3.25rem;--text:62px}
     for (const e of entries) {
       // older entries, nearest the root, settle first
       const m = smooth(clamp(M * 1.3 - .3 * (N - e.i) / N)), sy = e.y - held;
-      const curl = still || small || e.i === N ? 0 : smooth(clamp((vh * .46 - sy) / (vh * .5))), bend = curl * .00075;
+      const curl = still || e.i === N ? 0 : smooth(clamp((vh * .46 - sy) / (vh * .5))), bend = curl * .00075;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1; ctx.beginPath();
       e.tree.forEach((p, k) => {
         let ax = trunkX, ay;
