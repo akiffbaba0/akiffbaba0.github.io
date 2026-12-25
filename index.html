@@ -60,6 +60,14 @@ canvas{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100lvh
 .trail{display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .live.native .trail{display:block}
 .live.native li{color:inherit}.live.native li a{text-decoration-line:underline}
+/* phones: entries curl up near the top of the screen, driven by the browser's own scroll */
+@supports (animation-timeline:view()){@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+.live.native li:not(.degree):not(.years){view-timeline:--leaf block;transform-origin:-5px 52px;animation:curl linear both;animation-timeline:--leaf;animation-range:cover calc(54vh + 52px) cover calc(104vh + 52px)}
+.live.native li:not(.degree):not(.years) h2{position:relative;width:fit-content}
+.live.native li:not(.degree):not(.years) h2::after{content:"";position:absolute;left:-5px;right:-14px;bottom:.05em;border-top:1px solid #000;transform-origin:left;transform:scaleX(0);animation:reach linear both;animation-timeline:--leaf;animation-range:cover calc(54vh + 52px) cover calc(104vh + 52px)}
+}}
+@keyframes curl{from{transform:none;animation-timing-function:ease-in-out}to{transform:rotate(-12deg)}}
+@keyframes reach{from{transform:scaleX(0);animation-timing-function:ease-in-out}to{transform:scaleX(1)}}
 @media(max-width:760px){
 header{text-align:left;padding:18vh 1.25rem 4rem}.links{justify-content:flex-start}header .about{margin-inline:0}
 ol{--u:64px;--x:3.25rem;--text:62px}
@@ -87,7 +95,7 @@ ol{--u:64px;--x:3.25rem;--text:62px}
     <li data-from="64" data-lane="1" style="--to:65"><time>Jan to Apr 2026</time><h2><a href="https://x.ai">xAI</a></h2><p>Evaluated AI model outputs, including software engineering solutions and code quality.</p></li>
     <li data-from="59" data-lane="1" style="--to:61"><time>Aug to Sep 2025</time><h2>Yeni-Koza</h2><p>Segmented customers from the database to inform product and UX decisions.</p></li>
     <li data-from="55" data-lane="1" style="--to:58"><time>Apr to Jun 2025</time><h2>Prodify App Studio</h2><p>Product management. User research, competitor analysis and A/B tests on onboarding.</p></li>
-    <li data-from="47" data-lane="1" style="--to:54"><time>Aug 2024 to Feb 2025</time><h2><a href="https://www.pfizer.com.tr">Pfizer</a></h2><p>Market access and pricing. Contributed to an automated submission workflow for regulatory filings.</p><p class="note">Automation came before AI for me: rules first, models later.</p></li>
+    <li data-from="47" data-lane="1" style="--to:54"><time>Aug 2024 to Feb 2025</time><h2><a href="https://www.pfizer.com.tr">Pfizer</a></h2><p>Market access and pricing. Contributed to an automated submission workflow for regulatory filings.</p></li>
     <li data-from="35" data-lane="1" style="--to:45"><time>Aug 2023 to May 2024</time><h2><a href="https://www.iar.com.tr">Istanbul Gold Refinery</a></h2><p>Ran time studies on the production line and proposed changes projected to raise throughput by about 12%.</p><p class="note">The question has stayed the same since: where does the work wait?</p></li>
     <li data-from="15" data-lane="1" style="--to:30"><time>2021 to 2023</time><h2>Kharon Café &amp; Bar</h2><p>Tended bar and coordinated the team during peak hours.</p><p class="note">Peak hour is a scheduling problem too.</p></li>
     <li class="years" role="presentation" aria-hidden="true"><span style="--m:0">2020</span><span style="--m:4">2021</span><span style="--m:16">2022</span><span style="--m:28">2023</span><span style="--m:40">2024</span><span style="--m:52">2025</span><span style="--m:64">2026</span></li>
